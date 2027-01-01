@@ -26,3 +26,9 @@ map("v", ">", ">gv", { desc = "Indent right" })
 -- Buffer 切换
 map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+
+map("n", "<leader>q", function ()
+    local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" }
+)
